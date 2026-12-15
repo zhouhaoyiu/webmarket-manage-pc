@@ -16,15 +16,15 @@
 </template>
 
 <script lang="ts">
+import { Component, Vue, toNative } from "vue-facing-decorator";
 import SideBar from "@/components/sideBar.vue";
 import { GET_ADMIN_INFO } from "@/store/type/getter-type";
-import { Component, Vue } from "vue-property-decorator";
 import TopBar from "../components/topBar.vue";
 
 @Component({
   components: { SideBar, TopBar },
 })
-export default class Home extends Vue {
+class Home extends Vue {
   public goPage(page: string): void {
     this["$router"].push(`/home/${page}`);
     localStorage.setItem("page", page);
@@ -49,6 +49,7 @@ export default class Home extends Vue {
     this["$router"].push("/login");
   }
 }
+export default toNative(Home);
 </script>
 
 <style lang="scss" scoped>

@@ -23,8 +23,7 @@
 </template>
 
 <script lang="ts">
-import Vue from "vue";
-import Component from "vue-class-component";
+import { Component, Vue, toNative } from "vue-facing-decorator";
 import Title from "../../components/title.vue";
 
 @Component({
@@ -32,7 +31,8 @@ import Title from "../../components/title.vue";
     Title,
   },
 })
-export default class Card extends Vue {}
+class Card extends Vue {}
+export default toNative(Card);
 </script>
 
 <style lang="scss"></style>

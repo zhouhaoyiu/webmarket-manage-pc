@@ -45,8 +45,7 @@
 </template>
 
 <script lang="ts">
-import Vue from "vue";
-import Component from "vue-class-component";
+import { Component, Vue, toNative } from "vue-facing-decorator";
 import Title from "../../components/title.vue";
 import { read, utils } from "xlsx";
 @Component({
@@ -54,7 +53,7 @@ import { read, utils } from "xlsx";
     Title,
   },
 })
-export default class InputInfor extends Vue {
+class InputInfor extends Vue {
   public outputs = [];
 
   public ssmc: string[] = [];
@@ -126,6 +125,7 @@ export default class InputInfor extends Vue {
     fileReader.readAsBinaryString(files[0]);
   }
 }
+export default toNative(InputInfor);
 </script>
 
 <style lang="scss">
