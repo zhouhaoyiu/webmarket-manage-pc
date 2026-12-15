@@ -5,13 +5,13 @@
 </template>
 
 <script lang="ts">
-import Vue from "vue";
-import Component from "vue-class-component";
+import { Component, Vue, toNative } from "vue-facing-decorator";
 import Title from "../../components/title.vue";
 @Component({
   components: {
     Title,
   },
 })
-export default class SearchValueWall extends Vue {}
+class SearchValueWall extends Vue {}
+export default toNative(SearchValueWall);
 </script>

@@ -200,16 +200,15 @@
 </template>
 
 <script lang="ts">
+import { Component, Vue, toNative } from "vue-facing-decorator";
 import { SET_INFO } from "@/store/type/mutation-type";
-import Vue from "vue";
-import Component from "vue-class-component";
 import Title from "../../components/title.vue";
 @Component({
   components: {
     Title,
   },
 })
-export default class SearchAll extends Vue {
+class SearchAll extends Vue {
   public searchBy = "filledBy";
   public searchText = "";
   public searchRes: Record<string, string>[] = [
@@ -381,6 +380,7 @@ export default class SearchAll extends Vue {
     }
   }
 }
+export default toNative(SearchAll);
 </script>
 
 <style lang="scss">

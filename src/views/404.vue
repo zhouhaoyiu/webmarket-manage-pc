@@ -181,18 +181,18 @@
 </template>
 
 <script lang="ts">
-import Vue from "vue";
-import Component from "vue-class-component";
+import { Component, Vue, toNative } from "vue-facing-decorator";
 
 @Component({
   name: "NotFound",
 })
-export default class NotFound extends Vue {
+class NotFound extends Vue {
   public goHome() {
     this.$router.push("/");
     localStorage.removeItem("page ");
   }
 }
+export default toNative(NotFound);
 </script>
 
 <style lang="scss" scoped>

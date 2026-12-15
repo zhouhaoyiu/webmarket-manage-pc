@@ -45,15 +45,14 @@
 </template>
 
 <script lang="ts">
+import { Component, Vue, toNative, Prop } from "vue-facing-decorator";
 import { GET_ADMIN_INFO } from "@/store/type/getter-type";
-import Vue from "vue";
-import { Component, Prop } from "vue-property-decorator";
 import { btn } from "./type";
 
 @Component({
   components: {},
 })
-export default class SideBar extends Vue {
+class SideBar extends Vue {
   @Prop() userName!: string;
   @Prop() identity!: string;
   @Prop() goPage!: (page: string) => void;
@@ -173,6 +172,7 @@ export default class SideBar extends Vue {
   //   }
   // }
 }
+export default toNative(SideBar);
 </script>
 
 <style lang="scss" scoped>

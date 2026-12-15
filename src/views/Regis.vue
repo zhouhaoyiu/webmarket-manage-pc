@@ -24,14 +24,13 @@
 </template>
 
 <script lang="ts">
+import { Component, Vue, toNative } from "vue-facing-decorator";
 import { JSEncrypt } from "jsencrypt";
-import Vue from "vue";
-import Component from "vue-class-component";
 
 @Component({
   components: {},
 })
-export default class Regis extends Vue {
+class Regis extends Vue {
   public formData = {
     userName: "",
     passWord: "",
@@ -162,6 +161,7 @@ export default class Regis extends Vue {
     }
   }
 }
+export default toNative(Regis);
 </script>
 
 <style lang="scss" scoped>

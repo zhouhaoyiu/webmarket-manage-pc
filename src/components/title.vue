@@ -6,15 +6,14 @@
 </template>
 
 <script lang="ts">
-import Vue from "vue";
-import Component from "vue-class-component";
-import { Prop } from "vue-property-decorator";
+import { Component, Vue, toNative, Prop } from "vue-facing-decorator";
 @Component({
   components: {},
 })
-export default class Title extends Vue {
+class Title extends Vue {
   // @Prop()
 }
+export default toNative(Title);
 </script>
 
 <style lang="scss" scoped>

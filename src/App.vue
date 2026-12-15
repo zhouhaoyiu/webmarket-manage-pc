@@ -5,16 +5,16 @@
 </template>
 
 <script lang="ts">
-import Vue from "vue";
-import Component from "vue-class-component";
+import { Component, Vue, toNative } from "vue-facing-decorator";
 @Component({
   components: {},
 })
-export default class App extends Vue {
+class App extends Vue {
   // mounted(): void {
   //   this["$router"].push("/login");
   // }
 }
+export default toNative(App);
 </script>
 
 <style lang="scss" scoped>

@@ -21,7 +21,7 @@
 </template>
 
 <script lang="ts">
-import { Component, Vue } from "vue-property-decorator";
+import { Component, Vue, toNative } from "vue-facing-decorator";
 import { JSEncrypt } from "jsencrypt";
 import { SET_ADMIN_INFO } from "@/store/type/mutation-type";
 import dayjs from "dayjs";
@@ -29,7 +29,7 @@ import dayjs from "dayjs";
 @Component({
   components: {},
 })
-export default class Login extends Vue {
+class Login extends Vue {
   public username = "";
   public password = "";
 
@@ -74,6 +74,7 @@ export default class Login extends Vue {
     //
   }
 }
+export default toNative(Login);
 </script>
 <style lang="scss" scoped>
 .login {
